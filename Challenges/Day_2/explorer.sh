@@ -1,23 +1,20 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Part 1: File and Directory Exploration
-echo "Welcome to the Interactive File and Directory Explorer!"
 
-while true; do
-    # List all files and directories in the current path
-    echo "Files and Directories in the Current Path:"
-    ls -lh
+echo "Welcome to the Interactice File and Directory Explorer!"
 
-    # Part 2: Character Counting
-    read -p "Enter a line of text (Press Enter without text to exit): " input
+for (
+ls
 
-    # Exit if the user enters an empty string
-    if [ -z "$input" ]; then
-        echo "Exiting the Interactive Explorer. Goodbye!"
-        break
-    fi
 
-    # Calculate and print the character count for the input line
-    char_count=$(echo -n "$input" | wc -m)
-    echo "Character Count: $char_count"
+for (;;); do
+	echo "Enter a line of text (Press Enter without text to exit): "
+
+	if [[ -ne $1 ]]; then
+		printf "Character Count: %d" (wc $1)
+	else
+		echo "Exiting the Interactive Explorer. Goodbye!"
+		break
+	fi
 done
